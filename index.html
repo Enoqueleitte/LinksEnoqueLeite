@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enoque Leite | Hub de Projetos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -40px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle glassmorphism and scrollbar styling */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px) scale(1.01);
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+        
+        /* Staggered entry animations */
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.18s; }
+        .stagger-3 { animation-delay: 0.26s; }
+        .stagger-4 { animation-delay: 0.34s; }
+        .stagger-5 { animation-delay: 0.42s; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-indigo-500 selection:text-white flex flex-col justify-between">
+
+    <!-- Animated Background Ambient Blobs -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-0 -left-10 w-72 h-72 bg-indigo-600/20 rounded-full mix-blend-screen filter blur-3xl animate-blob"></div>
+        <div class="absolute top-1/3 -right-10 w-80 h-80 bg-fuchsia-600/20 rounded-full mix-blend-screen filter blur-3xl animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-16 left-1/3 w-96 h-96 bg-emerald-600/15 rounded-full mix-blend-screen filter blur-3xl animate-blob animation-delay-4000"></div>
+        <!-- Subtle noise grid overlay -->
+        <div class="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:24px_24px]"></div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 w-full max-w-lg mx-auto px-5 pt-14 pb-10 flex flex-col items-center">
+        
+        <!-- Profile Header -->
+        <header class="flex flex-col items-center text-center mb-9 animate-fade-in-up">
+            <!-- Avatar with Glowing Ring -->
+            <div class="relative mb-4 group">
+                <div class="absolute -inset-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500 rounded-full blur opacity-60 group-hover:opacity-100 transition duration-500"></div>
+                <a href="https://www.instagram.com/enoqueleitte?avpt=MWpqM3g5a3U3emM0NQ==" target="_blank" rel="noopener noreferrer" title="Ver perfil no Instagram"
+                   class="relative w-24 h-24 rounded-full bg-slate-900 border-2 border-white/10 flex items-center justify-center overflow-hidden shadow-2xl block">
+                    <!-- Para usar sua foto, troque o <span> por: <img src="LINK_DIRETO_DA_FOTO.jpg" alt="Enoque Leite" class="w-full h-full object-cover"> -->
+                    <span class="flex w-full h-full items-center justify-center font-display font-bold text-3xl bg-gradient-to-br from-indigo-300 via-white to-emerald-300 bg-clip-text text-transparent select-none">
+                        EL
+                    </span>
+                </a>
+                <!-- Online/Creator Badge -->
+                <span class="absolute bottom-1 right-1 flex h-5 w-5" title="Criador Ativo">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-5 w-5 bg-emerald-500 border-2 border-slate-950 items-center justify-center">
+                        <i class="fa-solid fa-check text-[9px] text-slate-950 font-bold"></i>
+                    </span>
+                </span>
+            </div>
+
+            <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white mb-1">
+                Enoque Leite
+            </h1>
+            <p class="text-sm sm:text-base text-slate-400 max-w-xs leading-relaxed">
+                Desenvolvedor de apps musicais, ferramentas de estudo &amp; criador de conteúdo.
+            </p>
+
+            <!-- Social / Instagram Button -->
+            <a href="https://www.instagram.com/enoqueleitte?avpt=MWpqM3g5a3U3emM0NQ==" target="_blank" rel="noopener noreferrer"
+               class="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium text-pink-200 bg-gradient-to-r from-purple-500/20 via-pink-500/20 to-orange-500/20 border border-pink-500/30 hover:border-pink-400/60 hover:scale-105 transition-all duration-300 shadow-lg shadow-pink-500/10">
+                <i class="fa-brands fa-instagram text-sm text-pink-400"></i>
+                <span>@enoqueleitte</span>
+            </a>
+        </header>
+
+        <!-- Links Tree List -->
+        <section class="w-full flex flex-col gap-3.5" aria-label="Lista de Projetos e Links">
+            
+            <!-- Link 1: Duo Captions Pro -->
+            <a href="https://enoqueleitte.github.io/duo-captions-pro/" target="_blank" rel="noopener noreferrer"
+               class="glass-card rounded-2xl p-4 flex items-center gap-4 group opacity-0 animate-fade-in-up stagger-1">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shrink-0 shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+                    <!-- Para usar sua imagem, cole o link direto (.png/.jpg) em um <img> aqui -->
+                    <i class="fa-solid fa-closed-captioning text-xl text-white"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h2 class="font-display font-semibold text-base text-white group-hover:text-indigo-300 transition-colors truncate">
+                        Duo Captions Pro
+                    </h2>
+                    <p class="text-xs text-slate-400 truncate mt-0.5">
+                        Legendas duplas inteligentes para aprender idiomas
+                    </p>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300 shrink-0">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </div>
+            </a>
+
+            <!-- Link 2: CifraTube Ultra -->
+            <a href="https://enoqueleitte.github.io/CifraTube/" target="_blank" rel="noopener noreferrer"
+               class="glass-card rounded-2xl p-4 flex items-center gap-4 group opacity-0 animate-fade-in-up stagger-2">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-orange-500 flex items-center justify-center shrink-0 shadow-lg shadow-rose-500/20 group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+                    <!-- Para usar sua imagem, cole o link direto (.png/.jpg) em um <img> aqui -->
+                    <i class="fa-solid fa-guitar text-xl text-white"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h2 class="font-display font-semibold text-base text-white group-hover:text-orange-300 transition-colors truncate">
+                        CifraTube Ultra
+                    </h2>
+                    <p class="text-xs text-slate-400 truncate mt-0.5">
+                        Cifras sincronizadas direto com vídeos do YouTube
+                    </p>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300 shrink-0">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </div>
+            </a>
+
+            <!-- Link 3: Karaokê Music Pro -->
+            <a href="https://enoqueleitte.github.io/karaoke-music-pro/" target="_blank" rel="noopener noreferrer"
+               class="glass-card rounded-2xl p-4 flex items-center gap-4 group opacity-0 animate-fade-in-up stagger-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-fuchsia-500 to-purple-600 flex items-center justify-center shrink-0 shadow-lg shadow-fuchsia-500/20 group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+                    <!-- Para usar sua imagem, cole o link direto (.png/.jpg) em um <img> aqui -->
+                    <i class="fa-solid fa-microphone-lines text-xl text-white"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h2 class="font-display font-semibold text-base text-white group-hover:text-fuchsia-300 transition-colors truncate">
+                        Karaokê Music Pro
+                    </h2>
+                    <p class="text-xs text-slate-400 truncate mt-0.5">
+                        Solte a voz com letras e faixas em tempo real
+                    </p>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 group-hover:bg-fuchsia-500 group-hover:text-white transition-all duration-300 shrink-0">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </div>
+            </a>
+
+            <!-- Link 4: English Learning -->
+            <a href="https://enoqueleitte.github.io/EnglishLearningGame/" target="_blank" rel="noopener noreferrer"
+               class="glass-card rounded-2xl p-4 flex items-center gap-4 group opacity-0 animate-fade-in-up stagger-4">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-600 flex items-center justify-center shrink-0 shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform duration-300 overflow-hidden">
+                    <!-- Para usar sua imagem, cole o link direto (.png/.jpg) em um <img> aqui -->
+                    <i class="fa-solid fa-gamepad text-xl text-slate-950"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h2 class="font-display font-semibold text-base text-white group-hover:text-amber-300 transition-colors truncate">
+                        English Learning
+                    </h2>
+                    <p class="text-xs text-slate-400 truncate mt-0.5">
+                        Aprenda inglês de forma divertida jogando
+                    </p>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 group-hover:bg-amber-500 group-hover:text-slate-950 transition-all duration-300 shrink-0">
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </div>
+            </a>
+
+            <!-- Link 5: PodCast Espiritual -->
+            <a href="https://open.spotify.com/show/7kU3s9fVywDbUWZIbXnkwX?si=J2hN2YZ9Re-15ugbWJfUVQ&utm_source=copy-link" target="_blank" rel="noopener noreferrer"
+               class="glass-card rounded-2xl p-4 flex items-center gap-4 group opacity-0 animate-fade-in-up stagger-5 border-emerald-500/20">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-400 to-green-600 flex items-center justify-center shrink-0 shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform duration-300">
+                    <i class="fa-brands fa-spotify text-2xl text-white"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2">
+                        <h2 class="font-display font-semibold text-base text-white group-hover:text-emerald-300 transition-colors truncate">
+                            PodCast Espiritual
+                        </h2>
+                        <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">
+                            Spotify
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400 truncate mt-0.5">
+                        Reflexões e mensagens para fortalecer a alma
+                    </p>
+                </div>
+                <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300 shrink-0">
+                    <i class="fa-solid fa-play text-xs ml-0.5"></i>
+                </div>
+            </a>
+
+        </section>
+
+        <!-- Share Action Button -->
+        <button id="shareBtn" type="button"
+                class="mt-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-medium text-slate-300 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all duration-200 active:scale-95 cursor-pointer">
+            <i class="fa-solid fa-share-nodes text-indigo-400"></i>
+            <span>Compartilhar esta página</span>
+        </button>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 w-full text-center py-6 px-4">
+        <p class="text-xs text-slate-500">
+            &copy; 2026 Enoque Leite &bull; Feito com <i class="fa-solid fa-heart text-rose-500 mx-0.5"></i> para você
+        </p>
+    </footer>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="bg-slate-900/95 backdrop-blur-md text-white text-sm px-4 py-2.5 rounded-xl border border-emerald-500/30 shadow-2xl flex items-center gap-2.5">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toastMessage">Link copiado para a área de transferência!</span>
+        </div>
+    </div>
+
+    <script>
+        // Share / Copy Page URL Logic
+        const shareBtn = document.getElementById('shareBtn');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        let toastTimeout;
+
+        function showToast(message) {
+            toastMessage.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3000);
+        }
+
+        function copyToClipboard(text) {
+            // Using document.execCommand('copy') for broad iframe compatibility
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Link da página copiado!');
+            } catch (err) {
+                showToast('Não foi possível copiar o link.');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        shareBtn.addEventListener('click', () => {
+            const url = window.location.href;
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Enoque Leite | Hub de Projetos',
+                    text: 'Confira os aplicativos e o podcast de Enoque Leite!',
+                    url: url
+                }).catch(() => {
+                    copyToClipboard(url);
+                });
+            } else {
+                copyToClipboard(url);
+            }
+        });
+    </script>
+</body>
+</html>
