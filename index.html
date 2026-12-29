@@ -192,19 +192,19 @@
     <!-- Scanner laser de sistema -->
     <div class="scanner-beam"></div>
 
-    <!-- Telemetria HUD discreta no canto superior esquerdo -->
-    <div class="fixed top-4 left-4 z-50 hidden sm:flex items-center gap-3 px-3 py-1.5 rounded-full bg-slate-900/75 border border-cyan-400/25 backdrop-blur-md text-[10px] font-display tracking-widest text-cyan-300/90">
+    <!-- Telemetria HUD responsiva (compacta no mobile) -->
+    <div class="fixed top-3 left-3 sm:top-4 sm:left-4 z-50 flex items-center gap-2 sm:gap-3 px-2.5 sm:px-3 py-1.5 rounded-full bg-slate-900/80 border border-cyan-400/25 backdrop-blur-md text-[9px] sm:text-[10px] font-display tracking-wider sm:tracking-widest text-cyan-300/90">
         <span class="flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
             CORE <span id="hudCpu" class="text-emerald-300">98%</span>
         </span>
-        <span class="text-slate-600">|</span>
-        <span>PING <span id="hudPing" class="text-fuchsia-300">12ms</span></span>
+        <span class="text-slate-600 hidden sm:inline">|</span>
+        <span class="hidden sm:inline">PING <span id="hudPing" class="text-fuchsia-300">12ms</span></span>
     </div>
 
     <!-- Botão de Áudio Futurista (J.A.R.V.I.S. Ambient) -->
     <button id="audioToggleBtn" type="button"
-            class="fixed top-4 right-4 z-50 px-3.5 py-2 rounded-full bg-slate-900/85 border border-cyan-400/40 backdrop-blur-md text-[11px] font-display tracking-widest text-cyan-300 hover:bg-cyan-500/15 hover:border-cyan-300 transition flex items-center gap-2 shadow-lg">
+            class="fixed top-3 right-3 sm:top-4 sm:right-4 z-50 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-slate-900/85 border border-cyan-400/40 backdrop-blur-md text-[10px] sm:text-[11px] font-display tracking-wider sm:tracking-widest text-cyan-300 hover:bg-cyan-500/15 hover:border-cyan-300 transition flex items-center gap-1.5 sm:gap-2 shadow-lg">
         <i id="audioIcon" class="fa-solid fa-volume-xmark text-slate-400"></i>
         <span id="audioLabel">AUDIO OFF</span>
     </button>
@@ -220,17 +220,17 @@
     </div>
 
     <!-- Container Principal -->
-    <main class="relative z-10 w-full max-w-md mx-auto px-5 py-12 flex-1 flex flex-col justify-center">
+    <main class="relative z-10 w-full max-w-md mx-auto px-4 sm:px-5 pt-20 pb-10 sm:py-12 flex-1 flex flex-col justify-center">
         <!-- Cabeçalho do Perfil -->
-        <div class="flex flex-col items-center text-center mb-8">
-            <div class="relative mb-5 group">
-                <div class="absolute -inset-3 rounded-full border border-dashed border-cyan-400/35 animate-spin-slow"></div>
-                <div class="absolute -inset-2 rounded-full border border-dotted border-fuchsia-400/40 animate-spin-reverse"></div>
+        <div class="flex flex-col items-center text-center mb-6 sm:mb-8">
+            <div class="relative mb-4 sm:mb-5 group">
+                <div class="absolute -inset-2.5 sm:-inset-3 rounded-full border border-dashed border-cyan-400/35 animate-spin-slow"></div>
+                <div class="absolute -inset-1.5 sm:-inset-2 rounded-full border border-dotted border-fuchsia-400/40 animate-spin-reverse"></div>
                 <div class="absolute -inset-1 bg-gradient-to-tr from-cyan-400 via-fuchsia-500 to-emerald-400 rounded-full blur-sm opacity-75 group-hover:opacity-100 transition duration-500"></div>
                 <a href="https://www.instagram.com/enoqueleitte?avpt=MWpqM3g5a3U3emM0NQ==" target="_blank" rel="noopener noreferrer" title="Ver perfil no Instagram"
-                   class="relative w-24 h-24 rounded-full bg-slate-950 border-2 border-cyan-300/50 flex items-center justify-center overflow-hidden shadow-2xl">
+                   class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-slate-950 border-2 border-cyan-300/50 flex items-center justify-center overflow-hidden shadow-2xl">
                     <img src="https://i.imgur.com/Juv2uaT.jpg" alt="Enoque Leite" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
-                    <span class="font-display text-2xl font-bold bg-gradient-to-tr from-cyan-300 via-fuchsia-300 to-emerald-300 bg-clip-text text-transparent hidden">EL</span>
+                    <span class="font-display text-xl sm:text-2xl font-bold bg-gradient-to-tr from-cyan-300 via-fuchsia-300 to-emerald-300 bg-clip-text text-transparent hidden">EL</span>
                 </a>
             </div>
 
@@ -244,10 +244,10 @@
         </div>
 
         <!-- Lista de Links -->
-        <div class="space-y-4">
+        <div class="space-y-3 sm:space-y-4">
             <!-- Duo Captions Pro -->
             <a href="https://enoqueleitte.github.io/duo-captions-pro/" target="_blank" rel="noopener noreferrer"
-               class="holo-card rounded-2xl p-4 flex items-center gap-4 group animate-fade-in-up stagger-1 opacity-0"
+               class="holo-card rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4 group animate-fade-in-up stagger-1 opacity-0 active:scale-[0.98]"
                style="--glow-color: rgba(56, 189, 248, 0.7);">
                 <div class="tech-corner top-1.5 left-1.5 border-t-2 border-l-2"></div>
                 <div class="tech-corner bottom-1.5 right-1.5 border-b-2 border-r-2"></div>
@@ -264,7 +264,7 @@
 
             <!-- CifraTube Ultra -->
             <a href="https://enoqueleitte.github.io/CifraTube/" target="_blank" rel="noopener noreferrer"
-               class="holo-card rounded-2xl p-4 flex items-center gap-4 group animate-fade-in-up stagger-2 opacity-0"
+               class="holo-card rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4 group animate-fade-in-up stagger-2 opacity-0 active:scale-[0.98]"
                style="--glow-color: rgba(244, 63, 94, 0.7);">
                 <div class="tech-corner top-1.5 left-1.5 border-t-2 border-l-2"></div>
                 <div class="tech-corner bottom-1.5 right-1.5 border-b-2 border-r-2"></div>
@@ -281,7 +281,7 @@
 
             <!-- Karaokê Music Pro -->
             <a href="https://enoqueleitte.github.io/karaoke-music-pro/" target="_blank" rel="noopener noreferrer"
-               class="holo-card rounded-2xl p-4 flex items-center gap-4 group animate-fade-in-up stagger-3 opacity-0"
+               class="holo-card rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4 group animate-fade-in-up stagger-3 opacity-0 active:scale-[0.98]"
                style="--glow-color: rgba(232, 121, 249, 0.7);">
                 <div class="tech-corner top-1.5 left-1.5 border-t-2 border-l-2"></div>
                 <div class="tech-corner bottom-1.5 right-1.5 border-b-2 border-r-2"></div>
@@ -298,7 +298,7 @@
 
             <!-- English Learning -->
             <a href="https://enoqueleitte.github.io/EnglishLearningGame/" target="_blank" rel="noopener noreferrer"
-               class="holo-card rounded-2xl p-4 flex items-center gap-4 group animate-fade-in-up stagger-4 opacity-0"
+               class="holo-card rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4 group animate-fade-in-up stagger-4 opacity-0 active:scale-[0.98]"
                style="--glow-color: rgba(52, 211, 153, 0.7);">
                 <div class="tech-corner top-1.5 left-1.5 border-t-2 border-l-2"></div>
                 <div class="tech-corner bottom-1.5 right-1.5 border-b-2 border-r-2"></div>
@@ -315,7 +315,7 @@
 
             <!-- PodCast Espiritual -->
             <a href="https://open.spotify.com/show/7kU3s9fVywDbUWZIbXnkwX?si=J2hN2YZ9Re-15ugbWJfUVQ&utm_source=copy-link" target="_blank" rel="noopener noreferrer"
-               class="holo-card rounded-2xl p-4 flex items-center gap-4 group animate-fade-in-up stagger-5 opacity-0"
+               class="holo-card rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 sm:gap-4 group animate-fade-in-up stagger-5 opacity-0 active:scale-[0.98]"
                style="--glow-color: rgba(34, 197, 94, 0.7);">
                 <div class="tech-corner top-1.5 left-1.5 border-t-2 border-l-2"></div>
                 <div class="tech-corner bottom-1.5 right-1.5 border-b-2 border-r-2"></div>
