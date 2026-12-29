@@ -14,8 +14,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Tone.js para trilha sonora futurista procedural -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
     <script>
         tailwind.config = {
@@ -157,9 +155,52 @@
         .stagger-3 { animation-delay: 0.24s; }
         .stagger-4 { animation-delay: 0.32s; }
         .stagger-5 { animation-delay: 0.40s; }
+
+        /* Scanner laser vertical */
+        @keyframes scanLine {
+            0% { transform: translateY(-100vh); opacity: 0; }
+            15% { opacity: 0.55; }
+            85% { opacity: 0.55; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+        .scanner-beam {
+            position: fixed;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.75), rgba(232, 121, 249, 0.65), transparent);
+            box-shadow: 0 0 18px rgba(34, 211, 238, 0.7);
+            animation: scanLine 6.5s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        /* Efeito glitch sutil no título */
+        @keyframes glitchPulse {
+            0%, 92%, 100% { text-shadow: 0 0 0 transparent; transform: translate(0, 0); }
+            94% { text-shadow: -2px 0 #22d3ee, 2px 0 #e879f9; transform: translate(1px, 0); }
+            96% { text-shadow: 2px 0 #22d3ee, -2px 0 #34d399; transform: translate(-1px, 0); }
+            98% { text-shadow: -1px 0 #e879f9, 1px 0 #22d3ee; transform: translate(0, 0); }
+        }
+        .glitch-title {
+            animation: glitchPulse 5s infinite;
+        }
     </style>
 </head>
 <body class="text-slate-100 min-h-screen relative overflow-x-hidden selection:bg-cyan-400 selection:text-slate-950 flex flex-col justify-between">
+
+    <!-- Scanner laser de sistema -->
+    <div class="scanner-beam"></div>
+
+    <!-- Telemetria HUD discreta no canto superior esquerdo -->
+    <div class="fixed top-4 left-4 z-50 hidden sm:flex items-center gap-3 px-3 py-1.5 rounded-full bg-slate-900/75 border border-cyan-400/25 backdrop-blur-md text-[10px] font-display tracking-widest text-cyan-300/90">
+        <span class="flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            CORE <span id="hudCpu" class="text-emerald-300">98%</span>
+        </span>
+        <span class="text-slate-600">|</span>
+        <span>PING <span id="hudPing" class="text-fuchsia-300">12ms</span></span>
+    </div>
 
     <!-- Botão de Áudio Futurista (J.A.R.V.I.S. Ambient) -->
     <button id="audioToggleBtn" type="button"
@@ -180,13 +221,6 @@
 
     <!-- Container Principal -->
     <main class="relative z-10 w-full max-w-md mx-auto px-5 py-12 flex-1 flex flex-col justify-center">
-        <!-- Botão Flutuante de Áudio (Estilo J.A.R.V.I.S.) -->
-        <button id="audioToggleBtn" type="button" title="Ativar/Desativar Som Futurista"
-                class="fixed top-4 right-4 z-50 px-3.5 py-2 rounded-full bg-slate-900/80 border border-cyan-400/35 text-cyan-300 text-xs font-display tracking-wider backdrop-blur-md hover:bg-cyan-500/15 hover:border-cyan-400 transition flex items-center gap-2 shadow-lg">
-            <i id="audioIcon" class="fa-solid fa-volume-xmark"></i>
-            <span id="audioLabel">AUDIO OFF</span>
-        </button>
-
         <!-- Cabeçalho do Perfil -->
         <div class="flex flex-col items-center text-center mb-8">
             <div class="relative mb-5 group">
@@ -205,7 +239,7 @@
                 SYSTEM ONLINE • 2026
             </div>
 
-            <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-wide text-white mb-1">Enoque Leite</h1>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-wide text-white mb-1 glitch-title">Enoque Leite</h1>
             <p class="text-slate-400 text-xs sm:text-sm tracking-widest uppercase">Hub Digital • Apps &amp; Podcast</p>
         </div>
 
@@ -426,41 +460,54 @@
         function initAudioEngine() {
             if (padSynth) return;
 
-            const reverb = new Tone.Reverb({ decay: 4.5, wet: 0.5 }).toDestination();
+            const reverb = new Tone.Reverb({ decay: 2.8, wet: 0.35 }).toDestination();
 
-            // Pad espacial grave e suave
+            // Pad luminoso e alegre (acordes maiores)
             padSynth = new Tone.PolySynth(Tone.Synth, {
-                oscillator: { type: 'sine' },
-                envelope: { attack: 2.2, decay: 1.5, sustain: 0.7, release: 3.5 }
-            }).connect(reverb);
-            padSynth.volume.value = -20;
-
-            // Arpejo digital estilo interface de programação
-            arpSynth = new Tone.Synth({
                 oscillator: { type: 'triangle' },
-                envelope: { attack: 0.02, decay: 0.25, sustain: 0.05, release: 0.4 }
+                envelope: { attack: 0.8, decay: 0.6, sustain: 0.6, release: 1.8 }
             }).connect(reverb);
-            arpSynth.volume.value = -24;
+            padSynth.volume.value = -22;
 
-            // Som sutil de hover nos cards
+            // Arpejo digital brilhante e animado estilo synth/tech
+            arpSynth = new Tone.Synth({
+                oscillator: { type: 'sawtooth' },
+                envelope: { attack: 0.01, decay: 0.16, sustain: 0.04, release: 0.2 }
+            }).connect(reverb);
+            arpSynth.volume.value = -27;
+
+            // Som sutil de hover nos cards (nota mais alegre)
             hoverSynth = new Tone.Synth({
                 oscillator: { type: 'sine' },
                 envelope: { attack: 0.005, decay: 0.06, sustain: 0, release: 0.05 }
             }).toDestination();
             hoverSynth.volume.value = -22;
 
-            const notes = ['C4', 'Eb4', 'G4', 'Bb4', 'C5', 'G4', 'F4', 'Eb4'];
+            // Progressão alegre em Dó Maior (C -> G -> Am -> F)
+            const chords = [
+                ['C3', 'E3', 'G3', 'B3'],
+                ['G3', 'B3', 'D4', 'G4'],
+                ['A3', 'C4', 'E4', 'A4'],
+                ['F3', 'A3', 'C4', 'F4']
+            ];
+            const notes = [
+                'C5', 'E5', 'G5', 'E5',
+                'D5', 'G5', 'B5', 'G5',
+                'E5', 'A5', 'C6', 'A5',
+                'F5', 'A5', 'C6', 'G5'
+            ];
             let step = 0;
 
             ambientLoop = new Tone.Loop((time) => {
-                if (step % 8 === 0) {
-                    padSynth.triggerAttackRelease(['C2', 'G2', 'Bb2', 'Eb3'], '2m', time);
+                if (step % 4 === 0) {
+                    const chordIndex = Math.floor(step / 4) % chords.length;
+                    padSynth.triggerAttackRelease(chords[chordIndex], '2n', time);
                 }
                 arpSynth.triggerAttackRelease(notes[step % notes.length], '16n', time);
                 step++;
             }, '8n');
 
-            Tone.Transport.bpm.value = 92;
+            Tone.Transport.bpm.value = 118;
         }
 
         function updateAudioUI() {
@@ -520,16 +567,20 @@
             }
         });
 
-        // Garante início imediato no primeiro toque ou clique em qualquer lugar da página
+        // Garante início imediato no primeiro toque, clique ou movimento na página
         function unlockOnFirstInteraction() {
             if (!isAudioPlaying) {
                 startAudio();
             }
             document.removeEventListener('click', unlockOnFirstInteraction);
             document.removeEventListener('touchstart', unlockOnFirstInteraction);
+            document.removeEventListener('mousemove', unlockOnFirstInteraction);
+            document.removeEventListener('scroll', unlockOnFirstInteraction);
         }
         document.addEventListener('click', unlockOnFirstInteraction, { once: true });
         document.addEventListener('touchstart', unlockOnFirstInteraction, { once: true });
+        document.addEventListener('mousemove', unlockOnFirstInteraction, { once: true });
+        document.addEventListener('scroll', unlockOnFirstInteraction, { once: true });
 
         // Bip tecnológico sutil ao passar o mouse nos cards (quando o áudio estiver ligado)
         document.querySelectorAll('.holo-card').forEach(card => {
@@ -539,6 +590,16 @@
                 }
             });
         });
+
+        // Atualização dinâmica da telemetria HUD
+        const hudCpu = document.getElementById('hudCpu');
+        const hudPing = document.getElementById('hudPing');
+        if (hudCpu && hudPing) {
+            setInterval(() => {
+                hudCpu.textContent = `${94 + Math.floor(Math.random() * 6)}%`;
+                hudPing.textContent = `${8 + Math.floor(Math.random() * 9)}ms`;
+            }, 2200);
+        }
     </script>
 </body>
 </html>
