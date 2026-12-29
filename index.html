@@ -901,6 +901,8 @@
                 autoStartAttempted = true;
                 startAudio();
             }
+        });
+
         // Garante início imediato no primeiro toque, clique ou rolagem (necessário no iOS/Instagram)
         function unlockOnFirstInteraction() {
             if (!isAudioPlaying) {
