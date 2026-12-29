@@ -15,8 +15,6 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Tone.js (Trilha sonora procedural estilo J.A.R.V.I.S.) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
     <!-- Google Fonts: Orbitron & Space Grotesk -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -129,27 +127,6 @@
             font-family: 'Orbitron', system-ui, sans-serif;
             font-size: 9px;
             letter-spacing: 0.08em;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-
-        .audio-btn {
-            position: fixed;
-            top: max(12px, env(safe-area-inset-top));
-            right: 12px;
-            z-index: 50;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
-            border-radius: 9999px;
-            background: rgba(15, 23, 42, 0.9);
-            border: 1px solid rgba(34, 211, 238, 0.45);
-            color: #67e8f9;
-            font-family: 'Orbitron', system-ui, sans-serif;
-            font-size: 10px;
-            letter-spacing: 0.08em;
-            cursor: pointer;
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
         }
@@ -531,13 +508,6 @@
         <span class="hidden sm:inline">PING <span id="hudPing" class="text-fuchsia-300">12ms</span></span>
     </div>
 
-    <!-- Botão de Áudio Futurista (J.A.R.V.I.S. Ambient) -->
-    <button id="audioToggleBtn" type="button"
-            class="audio-btn fixed top-3 right-3 sm:top-4 sm:right-4 z-50 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-slate-900/85 border border-cyan-400/40 backdrop-blur-md text-[10px] sm:text-[11px] font-display tracking-wider sm:tracking-widest text-cyan-300 hover:bg-cyan-500/15 hover:border-cyan-300 transition flex items-center gap-1.5 sm:gap-2 shadow-lg">
-        <i id="audioIcon" class="fa-solid fa-volume-xmark text-slate-400"></i>
-        <span id="audioLabel">AUDIO OFF</span>
-    </button>
-
     <!-- Fundo Futurista Animado -->
     <div class="app-bg fixed inset-0 z-0 pointer-events-none overflow-hidden w-full h-full">
         <div class="cyber-grid absolute inset-0 animate-grid-move"></div>
@@ -778,158 +748,6 @@
             requestAnimationFrame(animateParticles);
         }
         window.addEventListener('load', animateParticles);
-
-        // ======================================================
-        // Áudio Procedural Futurista (Estilo J.A.R.V.I.S.)
-        // ======================================================
-        let isAudioPlaying = false;
-        let padSynth = null;
-        let arpSynth = null;
-        let hoverSynth = null;
-        let ambientLoop = null;
-        let autoStartAttempted = false;
-
-        function initAudioEngine() {
-            if (padSynth) return;
-
-            const reverb = new Tone.Reverb({ decay: 2.8, wet: 0.35 }).toDestination();
-
-            // Pad luminoso e alegre (acordes maiores)
-            padSynth = new Tone.PolySynth(Tone.Synth, {
-                oscillator: { type: 'triangle' },
-                envelope: { attack: 0.8, decay: 0.6, sustain: 0.6, release: 1.8 }
-            }).connect(reverb);
-            padSynth.volume.value = -22;
-
-            // Arpejo digital brilhante e animado estilo synth/tech
-            arpSynth = new Tone.Synth({
-                oscillator: { type: 'sawtooth' },
-                envelope: { attack: 0.01, decay: 0.16, sustain: 0.04, release: 0.2 }
-            }).connect(reverb);
-            arpSynth.volume.value = -27;
-
-            // Som sutil de hover nos cards (nota mais alegre)
-            hoverSynth = new Tone.Synth({
-                oscillator: { type: 'sine' },
-                envelope: { attack: 0.005, decay: 0.06, sustain: 0, release: 0.05 }
-            }).toDestination();
-            hoverSynth.volume.value = -22;
-
-            // Progressão alegre em Dó Maior (C -> G -> Am -> F)
-            const chords = [
-                ['C3', 'E3', 'G3', 'B3'],
-                ['G3', 'B3', 'D4', 'G4'],
-                ['A3', 'C4', 'E4', 'A4'],
-                ['F3', 'A3', 'C4', 'F4']
-            ];
-            const notes = [
-                'C5', 'E5', 'G5', 'E5',
-                'D5', 'G5', 'B5', 'G5',
-                'E5', 'A5', 'C6', 'A5',
-                'F5', 'A5', 'C6', 'G5'
-            ];
-            let step = 0;
-
-            ambientLoop = new Tone.Loop((time) => {
-                if (step % 4 === 0) {
-                    const chordIndex = Math.floor(step / 4) % chords.length;
-                    padSynth.triggerAttackRelease(chords[chordIndex], '2n', time);
-                }
-                arpSynth.triggerAttackRelease(notes[step % notes.length], '16n', time);
-                step++;
-            }, '8n');
-
-            Tone.Transport.bpm.value = 118;
-        }
-
-        function updateAudioUI() {
-            const icon = document.getElementById('audioIcon');
-            const label = document.getElementById('audioLabel');
-            if (!icon || !label) return;
-            if (isAudioPlaying) {
-                icon.className = 'fa-solid fa-wave-square text-cyan-300 animate-pulse';
-                label.textContent = 'AUDIO ON';
-            } else {
-                icon.className = 'fa-solid fa-volume-xmark text-slate-400';
-                label.textContent = 'AUDIO OFF';
-            }
-        }
-
-        async function startAudio() {
-            if (typeof Tone === 'undefined') return;
-            try {
-                if (Tone.context.state !== 'running') {
-                    await Tone.start();
-                    await Tone.context.resume();
-                }
-                initAudioEngine();
-                if (!isAudioPlaying && ambientLoop) {
-                    ambientLoop.start(0);
-                    Tone.Transport.start();
-                    isAudioPlaying = true;
-                    updateAudioUI();
-                }
-            } catch (err) {
-                console.warn('Áudio aguardando interação do usuário.', err);
-            }
-        }
-
-        function stopAudio() {
-            if (isAudioPlaying) {
-                Tone.Transport.stop();
-                ambientLoop.stop();
-                isAudioPlaying = false;
-                updateAudioUI();
-            }
-        }
-
-        const audioToggleBtn = document.getElementById('audioToggleBtn');
-        if (audioToggleBtn) {
-            audioToggleBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (isAudioPlaying) {
-                    stopAudio();
-                } else {
-                    startAudio();
-                }
-            });
-        }
-
-        // Tenta iniciar automaticamente no carregamento
-        window.addEventListener('load', () => {
-            if (!autoStartAttempted) {
-                autoStartAttempted = true;
-                startAudio();
-            }
-        });
-
-        // Garante início imediato no primeiro toque, clique ou rolagem (necessário no iOS/Instagram)
-        function unlockOnFirstInteraction() {
-            if (!isAudioPlaying) {
-                startAudio();
-            }
-            if (isAudioPlaying) {
-                document.removeEventListener('pointerdown', unlockOnFirstInteraction);
-                document.removeEventListener('click', unlockOnFirstInteraction);
-                document.removeEventListener('touchstart', unlockOnFirstInteraction);
-                document.removeEventListener('touchend', unlockOnFirstInteraction);
-                document.removeEventListener('scroll', unlockOnFirstInteraction);
-            }
-        }
-        document.addEventListener('pointerdown', unlockOnFirstInteraction, { passive: true });
-        document.addEventListener('click', unlockOnFirstInteraction, { passive: true });
-        document.addEventListener('touchstart', unlockOnFirstInteraction, { passive: true });
-        document.addEventListener('touchend', unlockOnFirstInteraction, { passive: true });
-        document.addEventListener('scroll', unlockOnFirstInteraction, { passive: true });
-
-        // Bip tecnológico sutil ao passar o mouse nos cards (quando o áudio estiver ligado)
-        document.querySelectorAll('.holo-card').forEach(card => {
-            card.addEventListener('mouseenter', () => {
-                if (isAudioPlaying && hoverSynth) {
-                    hoverSynth.triggerAttackRelease('C6', '32n');
-                }
-            });
-        });
 
         // Atualização dinâmica da telemetria HUD
         const hudCpu = document.getElementById('hudCpu');
