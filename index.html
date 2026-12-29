@@ -72,15 +72,105 @@
 
         html, body {
             background-color: #020617;
-            font-family: 'Space Grotesk', sans-serif;
+            color: #f1f5f9;
+            font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
             width: 100%;
             max-width: 100vw;
+            min-height: 100dvh;
             overflow-x: hidden;
             margin: 0;
             padding: 0;
             -webkit-text-size-adjust: 100%;
             -webkit-tap-highlight-color: transparent;
             touch-action: manipulation;
+        }
+
+        /* Layout crítico em CSS puro (funciona mesmo se o Instagram bloquear o Tailwind CDN) */
+        .app-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hud-bar {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 9999px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+            color: #67e8f9;
+            font-family: 'Orbitron', system-ui, sans-serif;
+            font-size: 9px;
+            letter-spacing: 0.08em;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .audio-btn {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 50;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 9999px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(34, 211, 238, 0.45);
+            color: #67e8f9;
+            font-family: 'Orbitron', system-ui, sans-serif;
+            font-size: 10px;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .app-main {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            padding: 64px 16px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .links-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .links-stack a {
+            text-decoration: none;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 16px;
+        }
+
+        .links-stack img {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
         }
 
         /* Grade cibernética animada */
@@ -212,7 +302,7 @@
     <div class="scanner-beam"></div>
 
     <!-- Telemetria HUD responsiva (compacta no mobile) -->
-    <div class="fixed top-3 left-3 sm:top-4 sm:left-4 z-50 flex items-center gap-2 sm:gap-3 px-2.5 sm:px-3 py-1.5 rounded-full bg-slate-900/80 border border-cyan-400/25 backdrop-blur-md text-[9px] sm:text-[10px] font-display tracking-wider sm:tracking-widest text-cyan-300/90">
+    <div class="hud-bar fixed top-3 left-3 sm:top-4 sm:left-4 z-50 flex items-center gap-2 sm:gap-3 px-2.5 sm:px-3 py-1.5 rounded-full bg-slate-900/80 border border-cyan-400/25 backdrop-blur-md text-[9px] sm:text-[10px] font-display tracking-wider sm:tracking-widest text-cyan-300/90">
         <span class="flex items-center gap-1.5">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
             CORE <span id="hudCpu" class="text-emerald-300">98%</span>
@@ -223,13 +313,13 @@
 
     <!-- Botão de Áudio Futurista (J.A.R.V.I.S. Ambient) -->
     <button id="audioToggleBtn" type="button"
-            class="fixed top-3 right-3 sm:top-4 sm:right-4 z-50 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-slate-900/85 border border-cyan-400/40 backdrop-blur-md text-[10px] sm:text-[11px] font-display tracking-wider sm:tracking-widest text-cyan-300 hover:bg-cyan-500/15 hover:border-cyan-300 transition flex items-center gap-1.5 sm:gap-2 shadow-lg">
+            class="audio-btn fixed top-3 right-3 sm:top-4 sm:right-4 z-50 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-slate-900/85 border border-cyan-400/40 backdrop-blur-md text-[10px] sm:text-[11px] font-display tracking-wider sm:tracking-widest text-cyan-300 hover:bg-cyan-500/15 hover:border-cyan-300 transition flex items-center gap-1.5 sm:gap-2 shadow-lg">
         <i id="audioIcon" class="fa-solid fa-volume-xmark text-slate-400"></i>
         <span id="audioLabel">AUDIO OFF</span>
     </button>
 
     <!-- Fundo Futurista Animado -->
-    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden w-full h-full">
+    <div class="app-bg fixed inset-0 z-0 pointer-events-none overflow-hidden w-full h-full">
         <div class="cyber-grid absolute inset-0 animate-grid-move"></div>
         <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[90vw] max-w-[520px] h-[260px] bg-cyan-500/20 rounded-full blur-[100px] animate-pulse-glow"></div>
         <div class="absolute top-1/2 -left-24 w-64 h-64 bg-fuchsia-600/20 rounded-full blur-[90px] animate-float"></div>
@@ -239,7 +329,7 @@
     </div>
 
     <!-- Container Principal -->
-    <main class="relative z-10 w-full max-w-md mx-auto px-4 pt-16 pb-6 sm:py-10 flex-1 flex flex-col justify-center">
+    <main class="app-main relative z-10 w-full max-w-md mx-auto px-4 pt-16 pb-6 sm:py-10 flex-1 flex flex-col justify-center">
         <!-- Cabeçalho do Perfil -->
         <div class="flex flex-col items-center text-center mb-5 sm:mb-7">
             <div class="relative mb-3 sm:mb-4 group">
@@ -263,7 +353,7 @@
         </div>
 
         <!-- Lista de Links -->
-        <div class="space-y-2.5 sm:space-y-3.5">
+        <div class="links-stack space-y-2.5 sm:space-y-3.5">
             <!-- Duo Captions Pro -->
             <a href="https://enoqueleitte.github.io/duo-captions-pro/" target="_blank" rel="noopener noreferrer"
                class="holo-card rounded-2xl p-3 sm:p-4 flex items-center gap-3 sm:gap-4 group animate-fade-in-up stagger-1 opacity-0 active:scale-[0.98]"
