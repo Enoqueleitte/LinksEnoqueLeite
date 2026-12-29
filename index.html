@@ -940,36 +940,6 @@
                 hudPing.textContent = `${8 + Math.floor(Math.random() * 9)}ms`;
             }, 2200);
         }
-
-        // Força abertura em navegador externo quando acessado pelo Instagram
-        const isInstagram = /Instagram/i.test(navigator.userAgent || '');
-        const isAndroid = /Android/i.test(navigator.userAgent || '');
-        const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
-
-        if (isInstagram) {
-            document.querySelectorAll('.links-stack a').forEach(link => {
-                link.addEventListener('click', (e) => {
-                    const url = link.href;
-                    // Mantém comportamento padrão para links internos do próprio Instagram ou Spotify (que já abrem o app)
-                    if (url.includes('instagram.com') || url.includes('open.spotify.com')) return;
-
-                    e.preventDefault();
-
-                    if (isAndroid) {
-                        const intentUrl = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;action=android.intent.action.VIEW;end;';
-                        window.location.href = intentUrl;
-                    } else if (isIOS) {
-                        copyToClipboard(url);
-                        showToast('Toque em ⋯ → Abrir no navegador');
-                        setTimeout(() => {
-                            window.location.href = url;
-                        }, 900);
-                    } else {
-                        window.open(url, '_blank', 'noopener,noreferrer');
-                    }
-                });
-            });
-        }
     </script>
 </body>
 </html>
