@@ -547,7 +547,10 @@
 
         async function startAudio() {
             try {
-                await Tone.start();
+                if (Tone.context.state !== 'running') {
+                    await Tone.start();
+                    await Tone.context.resume();
+                }
                 initAudioEngine();
                 if (!isAudioPlaying) {
                     ambientLoop.start(0);
@@ -589,20 +592,22 @@
             }
         });
 
-        // Garante início imediato no primeiro toque, clique ou movimento na página
+        // Garante início imediato no primeiro toque, clique, rolagem ou movimento
         function unlockOnFirstInteraction() {
             if (!isAudioPlaying) {
                 startAudio();
             }
-            document.removeEventListener('click', unlockOnFirstInteraction);
-            document.removeEventListener('touchstart', unlockOnFirstInteraction);
-            document.removeEventListener('mousemove', unlockOnFirstInteraction);
-            document.removeEventListener('scroll', unlockOnFirstInteraction);
+            if (isAudioPlaying) {
+                document.removeEventListener('pointerdown', unlockOnFirstInteraction);
+                document.removeEventListener('click', unlockOnFirstInteraction);
+                document.removeEventListener('touchstart', unlockOnFirstInteraction);
+                document.removeEventListener('scroll', unlockOnFirstInteraction);
+            }
         }
-        document.addEventListener('click', unlockOnFirstInteraction, { once: true });
-        document.addEventListener('touchstart', unlockOnFirstInteraction, { once: true });
-        document.addEventListener('mousemove', unlockOnFirstInteraction, { once: true });
-        document.addEventListener('scroll', unlockOnFirstInteraction, { once: true });
+        document.addEventListener('pointerdown', unlockOnFirstInteraction, { passive: true });
+        document.addEventListener('click', unlockOnFirstInteraction, { passive: true });
+        document.addEventListener('touchstart', unlockOnFirstInteraction, { passive: true });
+        document.addEventListener('scroll', unlockOnFirstInteraction, { passive: true });
 
         // Bip tecnológico sutil ao passar o mouse nos cards (quando o áudio estiver ligado)
         document.querySelectorAll('.holo-card').forEach(card => {
